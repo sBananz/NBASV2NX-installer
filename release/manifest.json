@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "builds": [
+    {
+      "edition": "USA release",
+      "xbe_sha256": "31cc0d11f7c656b1a6f337fdf7d9bbaac9df11c324a2fb881f7eb639d4be00c2",
+      "xbe_size": 3284992,
+      "nro": "defjamx.nro",
+      "nro_sha256": "9f486b0c44cb8a5400f21be4f5127f7cc4036574668aa7aec8b0f6847c3e3f7d",
+      "settings": "defjamx_env.txt"
+    }
+  ]
+}
