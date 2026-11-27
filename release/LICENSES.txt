@@ -1,18 +1,20 @@
-SSX3NX - licences of the software in this package
-==================================================
+NBASV2NX - licences of the software in this package
+====================================================
 
-SSX3NX.nro is SSX 3 (PAL Xbox) statically recompiled for the Nintendo
-Switch. Its source code is at https://github.com/sBananz/SSX3NX
+NBASV2NX.nro is NBA Street Vol. 2 (PAL Xbox) statically recompiled for the
+Nintendo Switch. Its source code is at https://github.com/sBananz/STREETV2-NX
 
-It is built on the xboxrecomp toolkit by sp00nznet and contributors
+It is built from SSX3NX (https://github.com/sBananz/SSX3NX), on the
+xboxrecomp toolkit by sp00nznet and contributors
 (https://github.com/sp00nznet/xboxrecomp), OpenTrickyNX by DevCrashDay
 (https://github.com/DevCrashDay/OpenTrickyNX) and SSX3-recomp by Koen
 Hendriks (https://github.com/koenhendriks/SSX3-recomp). It contains code
 from the projects and libraries below, under their own licences, whose
 texts follow.
 
-  SSX3NX                 GNU GPL 3.0 only (includes OpenTrickyNX, GPL-3.0-only,
-                         and SSX3-recomp, GPL-2.0-or-later used under GPL-3.0)
+  NBASV2NX               GNU GPL 3.0 only (includes SSX3NX and OpenTrickyNX,
+                         GPL-3.0-only, and SSX3-recomp, GPL-2.0-or-later
+                         used under GPL-3.0)
   xboxrecomp             MIT
   xemu (APU, NV2A regs)  GNU LGPL 2.1 or later - the source of these files is
                          in the xboxrecomp toolkit and patches/ of the
@@ -23,11 +25,11 @@ texts follow.
   newlib (devkitA64)     BSD-style notices, see https://sourceware.org/newlib/COPYING.NEWLIB
 
 The files in game/ are your own copy of the game. They are not covered by these
-licences and must not be shared. SSX 3 is (c) 2003 Electronic Arts Inc. This is
-an unofficial fan project.
+licences and must not be shared. NBA Street Vol. 2 is (c) 2003 Electronic Arts
+Inc. This is an unofficial fan project.
 
 ================================================================================
-GNU General Public License, version 3 (SSX3NX)
+GNU General Public License, version 3 (NBASV2NX)
 ================================================================================
 
                     GNU GENERAL PUBLIC LICENSE

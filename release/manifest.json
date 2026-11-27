@@ -1,14 +1,14 @@
 {
-  "version": "1.1.0",
+  "version": "1.0.1",
   "builds": [
     {
       "edition": "PAL (European) release",
-      "xbe_sha256": "2ddde69cdeceacb1ac9f52e0ab55f5df75c626c477dc23caaab137fc4679321b",
-      "xbe_sha1": "ba876cc11ad38650eac9831b1c7f8c4dbf7c5ba9",
-      "xbe_size": 3428352,
-      "nro": "SSX3NX.nro",
-      "nro_sha256": "10c7a0cb97cb2b8622bcc2da24299be16baf3447ee6f2cc001b136c5ab37afdd",
-      "settings": "SSX 3 env.txt"
+      "xbe_sha256": "4a01a7eacec1381963b3d2d863f480abbc261d794974389eb92b5fc0130ab3c9",
+      "xbe_sha1": "f0a8b292f1e2b87c633eeb65288184d0377ba82f",
+      "xbe_size": 2957312,
+      "nro": "NBASV2NX.nro",
+      "nro_sha256": "687d415022ca6126c4adf6895207f0eb0370ab51c099c78a46c74aaf3ffd8202",
+      "settings": "NBA Street Vol. 2 env.txt"
     }
   ]
 }

@@ -1,6 +1,6 @@
 // Builds the package off the main thread and streams the zip to the download
-// service worker. Adapted from defjam-sw-installer (R-drg), itself from
-// the-simpsons-game-nx-installer and nfsmw-nx-installer by StevensND (GPL-3.0).
+// service worker. Adapted from SSX3NX-installer, itself from defjam-sw-installer
+// (R-drg), the-simpsons-game-nx-installer and nfsmw-nx-installer by StevensND (GPL-3.0).
 import { listIsoFiles } from './lib/iso.js';
 import { createPackage, identifyGame, programPath, rootAtExecutable, sha256 } from './lib/installer.js';
 import { setLanguage, t } from './lib/i18n.js';

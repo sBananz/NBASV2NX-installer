@@ -3,7 +3,7 @@
 // zips to a temporary folder and checks them with Python's zipfile.
 // Usage: node test/package_node.mjs [path to a real default.xbe, to check its
 // title ID and whether the manifest knows it]
-// Adapted from defjam-sw-installer (R-drg), itself from the-simpsons-game-nx-installer.
+// Adapted from SSX3NX-installer, itself from defjam-sw-installer (R-drg) and the-simpsons-game-nx-installer.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -62,18 +62,20 @@ const xbe = fakeXbe(TITLE_ID, 1);
 const big = new Uint8Array(40 * 1024 * 1024).map((_, i) => (i * 7) & 0xff);
 const game = [
   memoryFile('default.xbe', xbe),
-  memoryFile('data/audio/sfx.big', new Uint8Array([1, 2, 3])),
-  memoryFile('data/movies/intro.vp6', big),
-  memoryFile('data/textures/fe.ssh', new Uint8Array([4, 5])),
-  memoryFile('data/worlds/peak1.wdf', new Uint8Array([6])),
+  memoryFile('xf/court.big', new Uint8Array([1, 2, 3])),
+  memoryFile('fe/fe.big', big),
+  memoryFile('sfx/sfx.big', new Uint8Array([4, 5])),
+  memoryFile('music/track01.asf', new Uint8Array([6])),
+  memoryFile('xpreload.bin', new Uint8Array([7, 8])),
+  memoryFile('default_analysis.json', new Uint8Array(9)),
   memoryFile('$SystemUpdate/xboxupd.xbe', new Uint8Array(10)),
-  memoryFile('TDATA/4541003c/x', new Uint8Array(3)),
-  memoryFile('UDATA/4541003c/save', new Uint8Array(3)),
+  memoryFile('TDATA/45410027/x', new Uint8Array(3)),
+  memoryFile('UDATA/45410027/save', new Uint8Array(3)),
   memoryFile('dump.nfo', new Uint8Array(5)),
 ];
 const manifest = {
   version: 'test',
-  builds: [{ edition: 'test disc', xbe_sha256: await sha256(xbe), nro: 'SSX3NX.nro', nro_sha256: 'x', settings: 'SSX 3 env.txt' }],
+  builds: [{ edition: 'test disc', xbe_sha256: await sha256(xbe), nro: 'NBASV2NX.nro', nro_sha256: 'x', settings: 'NBA Street Vol. 2 env.txt' }],
 };
 const release = {
   manifest,
@@ -82,15 +84,15 @@ const release = {
   readme: new TextEncoder().encode('readme\n'),
   licenses: new TextEncoder().encode('licences\n'),
 };
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ssx3nx-test-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nbasv2nx-test-'));
 
 expect(readTitleId(xbe) === TITLE_ID, 'title ID read from an XBE certificate');
 const id = await identifyGame(game, manifest);
 expect(id.build && id.complete, 'a complete supported game is recognised');
-expect(!id.game.some((f) => f.path.startsWith('$') || /^[TU]DATA\//.test(f.path) || f.path === 'dump.nfo'), 'the update folder, TDATA, UDATA and notes are left out');
+expect(!id.game.some((f) => f.path.startsWith('$') || /^[TU]DATA\//.test(f.path) || f.path === 'dump.nfo' || f.path === 'default_analysis.json'), 'the update folder, TDATA, UDATA, notes and the analysis file are left out');
 
-const nested = rootAtExecutable(game.map((f) => ({ ...f, path: `My Games/SSX 3/${f.path}` })));
-expect(nested.some((f) => f.path === 'default.xbe') && nested.some((f) => f.path === 'data/audio/sfx.big'),
+const nested = rootAtExecutable(game.map((f) => ({ ...f, path: `My Games/NBA Street Vol 2/${f.path}` })));
+expect(nested.some((f) => f.path === 'default.xbe') && nested.some((f) => f.path === 'xf/court.big'),
   'a folder chosen one level too high is rooted at default.xbe');
 
 const other = await identifyGame([memoryFile('default.xbe', fakeXbe(TITLE_ID, 2))], manifest);
@@ -99,24 +101,25 @@ const notGame = await identifyGame([memoryFile('default.xbe', fakeXbe(0x4d530004
 expect(!notGame.build && notGame.titleId !== TITLE_ID, 'another game is not mistaken for this one');
 
 let size = 0;
-const full = path.join(dir, 'SSX3NX.zip');
+const full = path.join(dir, 'NBASV2NX.zip');
 await createPackage(game, release, fileSink(full), () => {}, () => {}, (s) => (size = s));
 const fullZip = zipEntries(full);
 expect(fullZip.crcOk, 'full package: every CRC checks');
 expect(fs.statSync(full).size === size, `full package: announced size is exact (${size})`);
 expect(JSON.stringify(fullZip.entries) === JSON.stringify([
-  'switch/ssx3nx/SSX3NX.nro 4',
-  'switch/ssx3nx/SSX 3 env.txt 21',
-  'switch/ssx3nx/README.txt 7',
-  'switch/ssx3nx/LICENSES.txt 9',
-  'switch/ssx3nx/game/data/audio/sfx.big 3',
-  'switch/ssx3nx/game/data/movies/intro.vp6 41943040',
-  'switch/ssx3nx/game/data/textures/fe.ssh 2',
-  'switch/ssx3nx/game/data/worlds/peak1.wdf 1',
-  'switch/ssx3nx/game/default.xbe 4096',
+  'switch/nbasv2nx/NBASV2NX.nro 4',
+  'switch/nbasv2nx/NBA Street Vol. 2 env.txt 21',
+  'switch/nbasv2nx/README.txt 7',
+  'switch/nbasv2nx/LICENSES.txt 9',
+  'switch/nbasv2nx/game/default.xbe 4096',
+  'switch/nbasv2nx/game/fe/fe.big 41943040',
+  'switch/nbasv2nx/game/music/track01.asf 1',
+  'switch/nbasv2nx/game/sfx/sfx.big 2',
+  'switch/nbasv2nx/game/xf/court.big 3',
+  'switch/nbasv2nx/game/xpreload.bin 2',
 ]), 'full package: the expected files, in order');
 
-const upd = path.join(dir, 'SSX3NX-update.zip');
+const upd = path.join(dir, 'NBASV2NX-update.zip');
 await createPackage([game[0]], release, fileSink(upd), () => {}, () => {}, (s) => (size = s), { update: true });
 const updZip = zipEntries(upd);
 expect(updZip.crcOk && fs.statSync(upd).size === size && updZip.entries.length === 3

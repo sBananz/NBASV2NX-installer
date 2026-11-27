@@ -1,13 +1,13 @@
 name: Deploy to GitHub Pages
 
-# Adapted from defjam-sw-installer (R-drg), itself from the-simpsons-game-nx-installer and nfsmw-nx-installer by
-# StevensND (GPL-3.0).
-# The NRO is not in this repository: it is the SSX3NX.nro asset of a release of sBananz/SSX3NX. Each deployment
+# Adapted from SSX3NX-installer, itself from defjam-sw-installer (R-drg), the-simpsons-game-nx-installer and
+# nfsmw-nx-installer by StevensND (GPL-3.0).
+# The NRO is not in this repository: it is the NBASV2NX.nro asset of a release of sBananz/STREETV2-NX. Each deployment
 # downloads it into release/, checks it against release/manifest.json and publishes the page with it.
 #
-# A new release of sBananz/SSX3NX sends a repository_dispatch here (its .github/workflows/notify-installer.yml):
-#   event_type: ssx3nx-release, client_payload: { "tag": "v1.2.0", "nro_sha256": "<64 hex>" }
-# Then this workflow downloads that release's SSX3NX.nro, checks that its SHA-256 matches both the hash GitHub
+# A new release of sBananz/STREETV2-NX sends a repository_dispatch here (its .github/workflows/notify-installer.yml):
+#   event_type: nbasv2nx-release, client_payload: { "tag": "v1.2.0", "nro_sha256": "<64 hex>" }
+# Then this workflow downloads that release's NBASV2NX.nro, checks that its SHA-256 matches both the hash GitHub
 # recorded for the asset and the one in the payload, writes it into release/manifest.json (nro_sha256, version),
 # commits that to main and deploys. By hand: Actions > Deploy to GitHub Pages > Run workflow, with a tag and
 # "Take this release into the manifest" ticked.
@@ -16,11 +16,11 @@ on:
   push:
     branches: [main]
   repository_dispatch:
-    types: [ssx3nx-release]
+    types: [nbasv2nx-release]
   workflow_dispatch:
     inputs:
       tag:
-        description: Release of sBananz/SSX3NX to take the NRO from (empty for the latest)
+        description: Release of sBananz/STREETV2-NX to take the NRO from (empty for the latest)
         required: false
         default: ''
       update_manifest:
@@ -46,7 +46,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE_REPO: sBananz/SSX3NX
+      SOURCE_REPO: sBananz/STREETV2-NX
       TAG: ${{ inputs.tag || github.event.client_payload.tag }}
       PAYLOAD_SHA256: ${{ github.event.client_payload.nro_sha256 }}
       UPDATE_MANIFEST: ${{ github.event_name == 'repository_dispatch' || inputs.update_manifest }}
@@ -70,14 +70,14 @@ jobs:
 
       - name: Download the NRO of the release
         # no tag: the latest release
-        run: gh release download ${TAG:+"$TAG"} --repo "$SOURCE_REPO" --pattern 'SSX3NX.nro' --dir release --clobber
+        run: gh release download ${TAG:+"$TAG"} --repo "$SOURCE_REPO" --pattern 'NBASV2NX.nro' --dir release --clobber
 
       - name: Take the release into the manifest
         if: env.UPDATE_MANIFEST == 'true'
         run: |
-          actual=$(sha256sum release/SSX3NX.nro | cut -d' ' -f1)
+          actual=$(sha256sum release/NBASV2NX.nro | cut -d' ' -f1)
           recorded=$(gh release view "$TAG" --repo "$SOURCE_REPO" --json assets \
-            --jq '.assets[] | select(.name == "SSX3NX.nro") | .digest' | sed 's/^sha256://')
+            --jq '.assets[] | select(.name == "NBASV2NX.nro") | .digest' | sed 's/^sha256://')
           echo "downloaded $actual, GitHub recorded ${recorded:-nothing}, payload ${PAYLOAD_SHA256:-nothing}"
           if [ -n "$recorded" ] && [ "$recorded" != "$actual" ]; then
             echo "::error::the download does not match the hash GitHub recorded for the asset"; exit 1
@@ -98,7 +98,7 @@ jobs:
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "manifest: SSX3NX $TAG (nro_sha256 $actual)" -- release/manifest.json
+            git commit -m "manifest: NBASV2NX $TAG (nro_sha256 $actual)" -- release/manifest.json
             git push origin HEAD:main
           fi
 

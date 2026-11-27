@@ -1,41 +1,42 @@
-# SSX3NX installer
+# NBASV2NX installer
 
-The installer page of [SSX3NX](https://github.com/sBananz/SSX3NX), the Nintendo Switch port of *SSX 3* (PAL Xbox):
-**https://sbananz.github.io/SSX3NX-installer/**
+The installer page of [STREETV2-NX](https://github.com/sBananz/STREETV2-NX) (NBASV2NX), the Nintendo Switch port of
+*NBA Street Vol. 2* (PAL Xbox): **https://sbananz.github.io/NBASV2NX-installer/**
 
 You give it your own copy of the original Xbox game (a disc image, either a full dump or an xiso, or the extracted
-disc with its `default.xbe` and `data` folder) and it gives you a zip to extract to the root of the SD card. Everything
-runs in your browser: the game files never leave your computer.
+disc with its `default.xbe`) and it gives you a zip to extract to the root of the SD card. Everything runs in your
+browser: the game files never leave your computer.
 
-It is [defjam-sw-installer](https://github.com/R-drg/defjam-sw-installer) by R-drg adapted for this game. That is
-itself adapted from [the-simpsons-game-nx-installer](https://github.com/R-drg/the-simpsons-game-nx-installer) and
+It is the [SSX3NX installer](https://github.com/sBananz/SSX3NX-installer) for this game. That is adapted from
+[defjam-sw-installer](https://github.com/R-drg/defjam-sw-installer) by R-drg, which comes from
+[the-simpsons-game-nx-installer](https://github.com/R-drg/the-simpsons-game-nx-installer) and
 [nfsmw-nx-installer](https://github.com/StevensND/nfsmw-nx-installer) by StevensND. It uses the same three steps, the
 same disc image reader and zip writer, and the same way of streaming a package of several GB to disk. It replaces the
-Windows-only SSX3NX Builder (`SSX3NX Builder.bat`) for players.
+Windows-only NBASV2NX Builder (`NBASV2NX Builder.bat`) for players.
 
 ## What it does
 
 1. Finds `default.xbe` (in the disc image, or in the chosen folder, even one level down) and identifies it by its
-   SHA-256 in `release/manifest.json`. SSX3NX is compiled from one exact executable, the PAL (European) release:
+   SHA-256 in `release/manifest.json`. NBASV2NX is compiled from one exact executable, the PAL (European) release:
 
    | | |
    |---|---|
-   | SHA-256 | `2ddde69cdeceacb1ac9f52e0ab55f5df75c626c477dc23caaab137fc4679321b` |
-   | SHA-1 | `ba876cc11ad38650eac9831b1c7f8c4dbf7c5ba9` (the one the old builder checked) |
-   | Size | 3,428,352 bytes |
-   | Title ID | `4541003C` |
+   | SHA-256 | `4a01a7eacec1381963b3d2d863f480abbc261d794974389eb92b5fc0130ab3c9` |
+   | SHA-1 | `f0a8b292f1e2b87c633eeb65288184d0377ba82f` (the one the old builder checked) |
+   | Size | 2,957,312 bytes |
+   | Title ID | `45410027` |
 
-   Any other executable is refused. The page can tell another release of SSX 3 (same title ID in the executable's
-   certificate) apart from a different game.
-2. Downloads `SSX3NX.nro` and checks its SHA-256.
-3. Writes the zip, everything under `switch/ssx3nx/`:
+   Any other executable is refused. The page can tell another release of NBA Street Vol. 2 (same title ID in the
+   executable's certificate) apart from a different game.
+2. Downloads `NBASV2NX.nro` and checks its SHA-256.
+3. Writes the zip, everything under `switch/nbasv2nx/`:
 
    | File | |
    |---|---|
-   | `SSX3NX.nro` | the program |
-   | `SSX 3 env.txt` | settings (first install only) |
+   | `NBASV2NX.nro` | the program |
+   | `NBA Street Vol. 2 env.txt` | settings (first install only) |
    | `README.txt`, `LICENSES.txt` | instructions, and the licences of the software in the NRO |
-   | `game/` | the disc's files: `default.xbe` and `data/`, without `$SystemUpdate`, `TDATA` or `UDATA` (first install only) |
+   | `game/` | the disc's files: `default.xbe`, `xf/`, `fe/`, `movies/` and the rest, without `$SystemUpdate`, `TDATA` or `UDATA` (first install only) |
 
    The update package holds only the program, `README.txt` and `LICENSES.txt`, and needs only `default.xbe`. The
    player's settings and the `Partition*.img` saves are never in a package. The game creates those images (about 5.2 GB)
@@ -58,21 +59,21 @@ without a connection.
 
 ## Deployment
 
-The NRO is not stored here. It is the `SSX3NX.nro` asset of a release of
-[sBananz/SSX3NX](https://github.com/sBananz/SSX3NX/releases). The workflow in `.github/workflows/deploy.yml` tests the
-package code, downloads the NRO from the latest release, checks its SHA-256 against `release/manifest.json`, and
-publishes the page on GitHub Pages. It runs on every push to `main`. Pages is set to deploy from GitHub Actions
+The NRO is not stored here. It is the `NBASV2NX.nro` asset of a release of
+[sBananz/STREETV2-NX](https://github.com/sBananz/STREETV2-NX/releases). The workflow in `.github/workflows/deploy.yml`
+tests the package code, downloads the NRO from the latest release, checks its SHA-256 against `release/manifest.json`,
+and publishes the page on GitHub Pages. It runs on every push to `main`. Pages is set to deploy from GitHub Actions
 (Settings > Pages > Source).
 
 To publish a new build:
 
-1. In SSX3NX, build `SSX3NX.nro` from the commit being released and attach it to a GitHub release. Pre-releases are
-   ignored.
-2. Nothing else is needed. SSX3NX's `notify-installer.yml` sends a `repository_dispatch` here (type
-   `ssx3nx-release`, payload `{ "tag", "nro_sha256" }`). This repository's deployment then downloads that release's
-   `SSX3NX.nro` and checks that its SHA-256 matches both GitHub's record of the asset and the payload. It commits the
+1. In STREETV2-NX, build `NBASV2NX.nro` from the commit being released and attach it to a GitHub release.
+   Pre-releases are ignored.
+2. Nothing else is needed. STREETV2-NX's `notify-installer.yml` sends a `repository_dispatch` here (type
+   `nbasv2nx-release`, payload `{ "tag", "nro_sha256" }`). This repository's deployment then downloads that release's
+   `NBASV2NX.nro` and checks that its SHA-256 matches both GitHub's record of the asset and the payload. It commits the
    hash and version to `release/manifest.json` and publishes. The deployment refuses an NRO whose hash doesn't match.
-3. If they changed, copy `switch/SSX 3 env.txt` from SSX3NX to `release/`. `release/README.txt` and
+3. If they changed, copy `switch/NBA Street Vol. 2 env.txt` from STREETV2-NX to `release/`. `release/README.txt` and
    `release/LICENSES.txt` are this repository's versions of the package's README and licences; edit them here.
 
 Without the dispatch, use Actions > Deploy to GitHub Pages > Run workflow, give the tag and tick *Take this release
@@ -82,7 +83,7 @@ into the manifest*. Or edit `nro_sha256` and `version` in `release/manifest.json
 
 ```sh
 node test/package_node.mjs [path/to/default.xbe]
-cp /path/to/SSX3NX.nro release/
+cp /path/to/NBASV2NX.nro release/
 python3 serve.py           # http://127.0.0.1:8194/
 ```
 
@@ -90,8 +91,8 @@ With a path to your own `default.xbe`, the test also checks that the manifest kn
 
 ## Licence
 
-GPL-3.0 (`LICENSE`), as defjam-sw-installer and nfsmw-nx-installer. Third-party parts are listed in
-[NOTICES.md](NOTICES.md).
+GPL-3.0 (`LICENSE`), as the installers it comes from. Third-party parts are listed in [NOTICES.md](NOTICES.md).
 
-<sub>*SSX 3* © 2003 Electronic Arts Inc., developed by EA Canada. This is an unofficial fan project, not affiliated
-with or endorsed by Electronic Arts, EA Canada, Microsoft or Nintendo.</sub>
+<sub>*NBA Street Vol. 2* © 2003 Electronic Arts Inc., developed by EA Canada. The NBA and team names and logos are
+trademarks of NBA Properties, Inc. This is an unofficial fan project, not affiliated with or endorsed by Electronic
+Arts, EA Canada, the NBA, Microsoft or Nintendo.</sub>

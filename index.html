@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SSX3NX — Switch installer</title>
+  <title>NBASV2NX — Switch installer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Builds the Nintendo Switch package of SSX 3 (SSX3NX) from your own PAL Xbox copy, in your browser.">
-  <meta name="theme-color" content="#0b1220">
-  <!-- Layout and flow adapted from defjam-sw-installer (R-drg), itself from the-simpsons-game-nx-installer and
-       nfsmw-nx-installer by StevensND (GPL-3.0). -->
+  <meta name="description" content="Builds the Nintendo Switch package of NBA Street Vol. 2 (NBASV2NX) from your own PAL Xbox copy, in your browser.">
+  <meta name="theme-color" content="#121010">
+  <!-- Layout and flow adapted from SSX3NX-installer, itself from defjam-sw-installer (R-drg), the-simpsons-game-nx-installer
+       and nfsmw-nx-installer by StevensND (GPL-3.0). -->
   <style>
-    :root { --bg: #0b1220; --panel: rgba(17, 27, 45, .88); --inset: rgba(6, 11, 20, .9); --text: #eef4fb;
-      --muted: #a6b4c6; --accent: #ff6a1a; --accent-hover: #ff8540; --on-accent: #fff; --ice: #bfe3ff;
-      --good: #57c27e; --bad: #ff5b54; --link: #7cc6ff;
+    :root { --bg: #121010; --panel: rgba(30, 25, 22, .9); --inset: rgba(10, 8, 7, .9); --text: #f6f1ea;
+      --muted: #b9afa4; --accent: #f26b1d; --accent-hover: #ff8a3d; --on-accent: #fff; --ice: #ffd9b8;
+      --good: #57c27e; --bad: #ff5b54; --link: #ffb070;
       --line: rgba(255, 255, 255, .1); --gap: clamp(8px, 1.1vh, 14px); --pad: clamp(10px, 1.5vh, 18px); }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { background: var(--bg); }
     body { margin: 0; min-height: 100vh; color: var(--text);
-      background: radial-gradient(1200px 600px at 80% -10%, rgba(124, 198, 255, .18), transparent 60%),
-        radial-gradient(900px 500px at -10% 110%, rgba(255, 106, 26, .12), transparent 60%), var(--bg);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(242, 107, 29, .2), transparent 60%),
+        radial-gradient(900px 500px at -10% 110%, rgba(29, 66, 138, .22), transparent 60%), var(--bg);
       background-attachment: fixed;
       font: clamp(15px, 1.7vh, 16px)/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     main { width: 100%; max-width: 860px; margin: 0 auto; padding: clamp(16px, 3vh, 36px) 16px;
@@ -28,10 +28,10 @@
     .languages button { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 4px;
       padding: 3px 10px; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.4; cursor: pointer; margin: 0;
       box-shadow: none; text-transform: none; }
-    .languages button[aria-pressed="true"] { color: #fff; border-color: var(--accent); background: rgba(255, 106, 26, .25); }
+    .languages button[aria-pressed="true"] { color: #fff; border-color: var(--accent); background: rgba(242, 107, 29, .25); }
     .wordmark { text-align: center; margin: calc(var(--gap) * 1.2) 0 0; font-weight: 900; font-style: italic;
       font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1; letter-spacing: -.02em; color: var(--ice);
-      text-shadow: 0 4px 24px rgba(124, 198, 255, .35); }
+      text-shadow: 0 4px 24px rgba(242, 107, 29, .35); }
     .wordmark span { color: var(--accent); }
     h1 { font-weight: 800; text-align: center; font-size: clamp(1.1rem, 3.6vw, 1.6rem); line-height: 1.2;
       margin: calc(var(--gap) * .6) 0 0; text-wrap: balance; }
@@ -47,7 +47,7 @@
       margin: 4px 8px 4px 0; transition: background .12s, transform .12s; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
     button:not(:disabled):hover, label.button:hover { background: var(--accent-hover); transform: translateY(-1px); }
     button:focus-visible, label.button:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
-    button:disabled { background: #2a3445; color: #7d8898; cursor: default; box-shadow: none; }
+    button:disabled { background: #3a332e; color: #8d847b; cursor: default; box-shadow: none; }
     input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .hint { margin: calc(var(--pad) * .5) 0 0; }
     .chosen { color: var(--muted); margin-top: calc(var(--pad) * .35); word-break: break-all; }
@@ -73,23 +73,23 @@
     code { background: rgba(0, 0, 0, .45); border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; color: #fff;
       font-weight: 700; overflow-wrap: anywhere; }
     a { color: var(--link); font-weight: 700; text-underline-offset: 2px; }
-    a:hover { color: #b3dcff; }
+    a:hover { color: #ffd0a6; }
     footer { display: flex; flex-direction: column; gap: var(--gap); text-align: center; }
     .source { margin: 0; font-weight: 800; }
     .source a { text-decoration: none; margin: 0 10px; display: inline-block; }
     .source a:hover, .source a:focus-visible { text-decoration: underline; }
     .credits, .legal { margin: 0; font-size: clamp(12px, 1.35vh, 13.5px); line-height: 1.5; text-wrap: pretty; }
-    .credits { color: #cfd9e5; }
-    .legal { color: #a9b5c4; background: rgba(6, 11, 20, .8); border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; }
+    .credits { color: #e0d8cf; }
+    .legal { color: #b5aba0; background: rgba(10, 8, 7, .8); border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; }
   </style>
 </head>
 <body>
 <main>
   <header>
     <nav class="languages" id="languages" aria-label="Language"></nav>
-    <div class="wordmark" aria-hidden="true">SSX3<span>NX</span></div>
-    <h1>SSX 3 · <span class="tag">Nintendo Switch</span> installer</h1>
-    <p class="lead" data-i18n-html="lead">Makes the <strong>Nintendo Switch</strong> package of <strong>SSX 3</strong> from your
+    <div class="wordmark" aria-hidden="true">NBASV2<span>NX</span></div>
+    <h1>NBA Street Vol. 2 · <span class="tag">Nintendo Switch</span> installer</h1>
+    <p class="lead" data-i18n-html="lead">Makes the <strong>Nintendo Switch</strong> package of <strong>NBA Street Vol. 2</strong> from your
       own <strong>PAL (European) Xbox</strong> copy. Everything runs in <strong>this browser</strong>: your game files are never uploaded.</p>
   </header>
 
@@ -100,17 +100,17 @@
     <input id="iso" type="file" accept=".iso,.xiso">
     <input id="folder" type="file" webkitdirectory>
     <p class="hint" data-i18n-html="formatHint">A full disc dump or an xiso both work. For the <strong>game folder</strong>, select the
-      folder that contains <code>default.xbe</code> and the <code>data</code> folder.</p>
+      folder that contains <code>default.xbe</code> and the disc's folders.</p>
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
   </section>
 
   <section>
     <h2 data-i18n="step2">2. Create the package</h2>
     <div class="choices">
-      <p class="flow" data-i18n-html="step2First">Installing for the first time (about 2.2 GB):</p>
-      <button id="create" disabled data-i18n="create">Create SSX3NX.zip</button>
+      <p class="flow" data-i18n-html="step2First">Installing for the first time (about 2.1 GB):</p>
+      <button id="create" disabled data-i18n="create">Create NBASV2NX.zip</button>
       <p class="flow" data-i18n-html="step2Update">Already installed, and you only want the new version:</p>
-      <button id="update" disabled data-i18n="createUpdate">Create SSX3NX-update.zip</button>
+      <button id="update" disabled data-i18n="createUpdate">Create NBASV2NX-update.zip</button>
     </div>
     <div class="detected" id="detected" hidden>
       <div class="title" id="detectedTitle"></div>
@@ -125,17 +125,17 @@
     <h2 data-i18n="step3">3. Copy it to the Switch</h2>
     <ol>
       <li data-i18n-html="step3Extract">Extract the downloaded <code>.zip</code> to the root of the SD card: you get
-        <code>sdmc:/switch/ssx3nx/</code>.</li>
+        <code>sdmc:/switch/nbasv2nx/</code>.</li>
       <li data-i18n-html="step3Start">Hold <strong>R</strong> while starting any installed game to open the
-        <strong>Homebrew Menu</strong>, then start <strong>SSX 3 (SSX3NX)</strong>.</li>
+        <strong>Homebrew Menu</strong>, then start <strong>NBA Street Vol. 2 (NBASV2NX)</strong>.</li>
     </ol>
   </section>
 
   <footer>
     <p class="source">
-      <a href="https://github.com/sBananz/SSX3NX" target="_blank" rel="noopener" data-i18n="sourceCode">Source code</a>
-      <a href="https://github.com/sBananz/SSX3NX/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/sBananz/SSX3NX-installer" target="_blank" rel="noopener" data-i18n="installerSource">Installer source</a>
+      <a href="https://github.com/sBananz/STREETV2-NX" target="_blank" rel="noopener" data-i18n="sourceCode">Source code</a>
+      <a href="https://github.com/sBananz/STREETV2-NX/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/sBananz/NBASV2NX-installer" target="_blank" rel="noopener" data-i18n="installerSource">Installer source</a>
     </p>
     <p class="credits" data-i18n-html="credits"></p>
     <p class="legal" data-i18n="legal"></p>
