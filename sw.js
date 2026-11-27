@@ -1,13 +1,13 @@
 // Adapted from nfsmw-nx-installer by StevensND (GPL-3.0),
 // https://github.com/StevensND/nfsmw-nx-installer/blob/main/sw.js
-// by way of the-simpsons-game-nx-installer (cache names and the list of page files changed).
+// by way of the-simpsons-game-nx-installer and defjam-sw-installer (cache names and the list of page files changed).
 // Serves the zip that the page generates as a regular browser download, and keeps a copy of the page, its tools and
 // the program of each edition the user has made a package for, so a package can still be made without a connection.
 // The generator sends the zip through a MessagePort, one chunk per "pull", so memory use stays bounded however big
 // the zip is.
 
-const PAGE_CACHE = 'defjam-sw-page';
-const PROGRAM_CACHE = 'defjam-sw-programs';
+const PAGE_CACHE = 'ssx3nx-page';
+const PROGRAM_CACHE = 'ssx3nx-programs';
 // Everything the page needs to make a package except the program, which is
 // kept once the player has chosen a supported game.
 const PAGE_FILES = [
@@ -15,16 +15,14 @@ const PAGE_FILES = [
   'index.html',
   'app.js',
   'worker.js',
-  'fonts/PermanentMarker-Regular.ttf',
-  'cover.webp',
-  'title.webp',
-  'favicon.png',
+  'favicon.svg',
   'lib/i18n.js',
   'lib/installer.js',
   'lib/iso.js',
   'lib/zip.js',
   'release/manifest.json',
-  'release/defjamx_env.txt',
+  'release/SSX%203%20env.txt',
+  'release/README.txt',
   'release/LICENSES.txt',
 ];
 // How long a page file waits for the network before the kept copy is used (the network still refreshes it).

@@ -1,6 +1,6 @@
 // Builds the package off the main thread and streams the zip to the download
-// service worker. Adapted from the-simpsons-game-nx-installer, itself from
-// nfsmw-nx-installer by StevensND (GPL-3.0).
+// service worker. Adapted from defjam-sw-installer (R-drg), itself from
+// the-simpsons-game-nx-installer and nfsmw-nx-installer by StevensND (GPL-3.0).
 import { listIsoFiles } from './lib/iso.js';
 import { createPackage, identifyGame, programPath, rootAtExecutable, sha256 } from './lib/installer.js';
 import { setLanguage, t } from './lib/i18n.js';
@@ -81,15 +81,16 @@ self.onmessage = async ({ data }) => {
       throw new Error(t('notSupported', { hash: xbeHash }));
     }
     log(t('downloadingBuild'));
-    const [nro, settings, licenses] = await Promise.all([
+    const [nro, settings, readme, licenses] = await Promise.all([
       fetchBytes(programPath(build)),
-      fetchBytes(`./release/${build.settings}`),
+      fetchBytes(`./release/${encodeURIComponent(build.settings)}`),
+      fetchBytes('./release/README.txt'),
       fetchBytes('./release/LICENSES.txt'),
     ]);
     if ((await sha256(nro)) !== build.nro_sha256) {
       throw new Error(t('buildMismatch'));
     }
-    const result = await createPackage(files, { manifest, nro, settings, licenses }, sink, log, progress,
+    const result = await createPackage(files, { manifest, nro, settings, readme, licenses }, sink, log, progress,
       (size) => postMessage({ type: 'size', size }), { update: Boolean(data.update) });
     postMessage({ type: 'done', result });
   } catch (error) {

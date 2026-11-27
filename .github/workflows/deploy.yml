@@ -1,17 +1,21 @@
 name: Deploy to GitHub Pages
 
-# Adapted from the-simpsons-game-nx-installer, itself from nfsmw-nx-installer by StevensND (GPL-3.0).
-# The NRO is not in this repository: it is an asset of a release of R-drg/defjam-sw. Each deployment downloads it
-# into release/, checks it against release/manifest.json and publishes the page with it. Run it by hand
-# (Actions > Deploy to GitHub Pages > Run workflow) after publishing a new release there.
+# Adapted from defjam-sw-installer (R-drg), itself from the-simpsons-game-nx-installer and nfsmw-nx-installer by
+# StevensND (GPL-3.0).
+# The NRO is not in this repository: it is the SSX3NX.nro asset of a release of sBananz/SSX3NX. Each deployment
+# downloads it into release/, checks it against release/manifest.json and publishes the page with it. Run it by hand
+# (Actions > Deploy to GitHub Pages > Run workflow) after publishing a new release there, or let the release in
+# sBananz/SSX3NX trigger it (repository_dispatch, event type "ssx3nx-release").
 
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [ssx3nx-release]
   workflow_dispatch:
     inputs:
       tag:
-        description: Release of R-drg/defjam-sw to take the NRO from (empty for the latest)
+        description: Release of sBananz/SSX3NX to take the NRO from (empty for the latest)
         required: false
         default: ''
 
@@ -39,8 +43,8 @@ jobs:
       - name: Download the NRO of the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: gh release download $TAG --repo R-drg/defjam-sw --pattern 'defjamx.nro' --dir release --clobber
+          TAG: ${{ inputs.tag || github.event.client_payload.tag }}
+        run: gh release download $TAG --repo sBananz/SSX3NX --pattern 'SSX3NX.nro' --dir release --clobber
 
       - name: Check it against the list of builds
         run: node .github/verify_release.mjs
@@ -48,7 +52,8 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir _site
-          cp -r index.html app.js worker.js sw.js cover.webp title.webp favicon.png fonts lib release _site/
+          cp -r index.html app.js worker.js sw.js favicon.svg lib release _site/
+          touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
 

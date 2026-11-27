@@ -3,7 +3,7 @@
 // zips to a temporary folder and checks them with Python's zipfile.
 // Usage: node test/package_node.mjs [path to a real default.xbe, to check its
 // title ID and whether the manifest knows it]
-// Adapted from the-simpsons-game-nx-installer.
+// Adapted from defjam-sw-installer (R-drg), itself from the-simpsons-game-nx-installer.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -62,32 +62,35 @@ const xbe = fakeXbe(TITLE_ID, 1);
 const big = new Uint8Array(40 * 1024 * 1024).map((_, i) => (i * 7) & 0xff);
 const game = [
   memoryFile('default.xbe', xbe),
-  memoryFile('assets/misc.viv', new Uint8Array([1, 2, 3])),
-  memoryFile('audio/sfx0.viv', new Uint8Array([4, 5])),
-  memoryFile('movies/intro.mad', big),
-  memoryFile('screens/screens.viv', new Uint8Array([6])),
+  memoryFile('data/audio/sfx.big', new Uint8Array([1, 2, 3])),
+  memoryFile('data/movies/intro.vp6', big),
+  memoryFile('data/textures/fe.ssh', new Uint8Array([4, 5])),
+  memoryFile('data/worlds/peak1.wdf', new Uint8Array([6])),
   memoryFile('$SystemUpdate/xboxupd.xbe', new Uint8Array(10)),
+  memoryFile('TDATA/4541003c/x', new Uint8Array(3)),
+  memoryFile('UDATA/4541003c/save', new Uint8Array(3)),
   memoryFile('dump.nfo', new Uint8Array(5)),
 ];
 const manifest = {
   version: 'test',
-  builds: [{ edition: 'test disc', xbe_sha256: await sha256(xbe), nro: 'defjamx.nro', nro_sha256: 'x', settings: 'defjamx_env.txt' }],
+  builds: [{ edition: 'test disc', xbe_sha256: await sha256(xbe), nro: 'SSX3NX.nro', nro_sha256: 'x', settings: 'SSX 3 env.txt' }],
 };
 const release = {
   manifest,
   nro: new Uint8Array([0x4e, 0x52, 0x4f, 0x30]),
   settings: new TextEncoder().encode('#RECOMP_WIDESCREEN=1\n'),
+  readme: new TextEncoder().encode('readme\n'),
   licenses: new TextEncoder().encode('licences\n'),
 };
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'defjam-sw-test-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ssx3nx-test-'));
 
 expect(readTitleId(xbe) === TITLE_ID, 'title ID read from an XBE certificate');
 const id = await identifyGame(game, manifest);
 expect(id.build && id.complete, 'a complete supported game is recognised');
-expect(!id.game.some((f) => f.path.startsWith('$') || f.path === 'dump.nfo'), 'the update folder and notes are left out');
+expect(!id.game.some((f) => f.path.startsWith('$') || /^[TU]DATA\//.test(f.path) || f.path === 'dump.nfo'), 'the update folder, TDATA, UDATA and notes are left out');
 
-const nested = rootAtExecutable(game.map((f) => ({ ...f, path: `My Games/Def Jam/${f.path}` })));
-expect(nested.some((f) => f.path === 'default.xbe') && nested.some((f) => f.path === 'assets/misc.viv'),
+const nested = rootAtExecutable(game.map((f) => ({ ...f, path: `My Games/SSX 3/${f.path}` })));
+expect(nested.some((f) => f.path === 'default.xbe') && nested.some((f) => f.path === 'data/audio/sfx.big'),
   'a folder chosen one level too high is rooted at default.xbe');
 
 const other = await identifyGame([memoryFile('default.xbe', fakeXbe(TITLE_ID, 2))], manifest);
@@ -96,28 +99,29 @@ const notGame = await identifyGame([memoryFile('default.xbe', fakeXbe(0x4d530004
 expect(!notGame.build && notGame.titleId !== TITLE_ID, 'another game is not mistaken for this one');
 
 let size = 0;
-const full = path.join(dir, 'defjam-sw.zip');
+const full = path.join(dir, 'SSX3NX.zip');
 await createPackage(game, release, fileSink(full), () => {}, () => {}, (s) => (size = s));
 const fullZip = zipEntries(full);
 expect(fullZip.crcOk, 'full package: every CRC checks');
 expect(fs.statSync(full).size === size, `full package: announced size is exact (${size})`);
 expect(JSON.stringify(fullZip.entries) === JSON.stringify([
-  'defjamx/defjamx.nro 4',
-  'defjamx/defjamx_env.txt 21',
-  'defjamx/LICENSES.txt 9',
-  'defjamx/game/assets/misc.viv 3',
-  'defjamx/game/audio/sfx0.viv 2',
-  'defjamx/game/default.xbe 4096',
-  'defjamx/game/movies/intro.mad 41943040',
-  'defjamx/game/screens/screens.viv 1',
+  'switch/ssx3nx/SSX3NX.nro 4',
+  'switch/ssx3nx/SSX 3 env.txt 21',
+  'switch/ssx3nx/README.txt 7',
+  'switch/ssx3nx/LICENSES.txt 9',
+  'switch/ssx3nx/game/data/audio/sfx.big 3',
+  'switch/ssx3nx/game/data/movies/intro.vp6 41943040',
+  'switch/ssx3nx/game/data/textures/fe.ssh 2',
+  'switch/ssx3nx/game/data/worlds/peak1.wdf 1',
+  'switch/ssx3nx/game/default.xbe 4096',
 ]), 'full package: the expected files, in order');
 
-const upd = path.join(dir, 'defjam-sw-update.zip');
+const upd = path.join(dir, 'SSX3NX-update.zip');
 await createPackage([game[0]], release, fileSink(upd), () => {}, () => {}, (s) => (size = s), { update: true });
 const updZip = zipEntries(upd);
-expect(updZip.crcOk && fs.statSync(upd).size === size && updZip.entries.length === 2
-  && !updZip.entries.some((e) => e.includes('defjamx_env.txt')),
-  'update package: program and licences only (settings kept), from default.xbe alone');
+expect(updZip.crcOk && fs.statSync(upd).size === size && updZip.entries.length === 3
+  && !updZip.entries.some((e) => e.includes('env.txt')),
+  'update package: program, README and licences only (settings kept), from default.xbe alone');
 
 let refused = false;
 try {

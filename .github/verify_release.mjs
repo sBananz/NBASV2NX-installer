@@ -1,4 +1,4 @@
-// Copied from nfsmw-nx-installer by StevensND (GPL-3.0), by way of the-simpsons-game-nx-installer.
+// Copied from nfsmw-nx-installer by StevensND (GPL-3.0), by way of the-simpsons-game-nx-installer and defjam-sw-installer.
 // Checks that every NRO named in release/manifest.json is in release/ and has the SHA-256 the list expects.
 // Usage: node .github/verify_release.mjs (from the root of the repository)
 import fs from 'node:fs';

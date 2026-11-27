@@ -1,4 +1,4 @@
-# The NRO is a release asset of R-drg/defjam-sw; the deployment workflow downloads it.
+# The NRO is a release asset of sBananz/SSX3NX; the deployment workflow downloads it.
 release/*.nro
 *.zip
 node_modules/

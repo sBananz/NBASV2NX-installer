@@ -1,6 +1,6 @@
 // The page: choosing the game, identifying it, and running the worker that
-// makes the package. Adapted from the-simpsons-game-nx-installer, itself from
-// nfsmw-nx-installer by StevensND (GPL-3.0).
+// makes the package. Adapted from defjam-sw-installer (R-drg), itself from
+// the-simpsons-game-nx-installer and nfsmw-nx-installer by StevensND (GPL-3.0).
 import { listIsoFiles } from './lib/iso.js';
 import { TITLE_ID, identifyGame, programPath, rootAtExecutable } from './lib/installer.js';
 import { LANGUAGES, formatSize, getLanguage, preferredLanguage, setLanguage, t } from './lib/i18n.js';
@@ -16,7 +16,7 @@ const detectedState = document.getElementById('detectedState');
 const fingerprint = document.getElementById('fingerprint');
 const languages = document.getElementById('languages');
 const manifest = fetch('./release/manifest.json').then((r) => r.json());
-const LANGUAGE_KEY = 'defjam-sw.language';
+const LANGUAGE_KEY = 'ssx3nx.language';
 let source = null;
 let check = 0;
 // What the page shows about the chosen game, kept as data so it can be drawn
@@ -105,6 +105,7 @@ function applyLanguage(code) {
   renderDetected();
 }
 
+languages.hidden = LANGUAGES.length < 2;
 for (const { code, name, short } of LANGUAGES) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -241,7 +242,7 @@ async function makePackage(onlyUpdate) {
     log(t('error', { message: error.message === 'noStreaming' ? t('noStreaming') : error.message }), true);
     return;
   }
-  const filename = onlyUpdate ? 'defjam-sw-update.zip' : 'defjam-sw.zip';
+  const filename = onlyUpdate ? 'SSX3NX-update.zip' : 'SSX3NX.zip';
   const wasFull = !create.disabled;
   setButtons(false);
   bar.hidden = false;
