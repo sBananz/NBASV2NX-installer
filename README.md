@@ -61,17 +61,22 @@ without a connection.
 The NRO is not stored here. It is the `SSX3NX.nro` asset of a release of
 [sBananz/SSX3NX](https://github.com/sBananz/SSX3NX/releases). The workflow in `.github/workflows/deploy.yml` tests the
 package code, downloads the NRO from the latest release, checks its SHA-256 against `release/manifest.json`, and
-publishes the page on GitHub Pages. It runs on every push to `main`. After publishing a new release, run it by hand
-from the Actions tab, or send a `repository_dispatch` of type `ssx3nx-release` (optionally with `{"tag": "v1.2.0"}`).
-Pages must be set to deploy from GitHub Actions (Settings > Pages > Source).
+publishes the page on GitHub Pages. It runs on every push to `main`. Pages is set to deploy from GitHub Actions
+(Settings > Pages > Source).
 
 To publish a new build:
 
-1. In SSX3NX, build `SSX3NX.nro` from the commit being released and attach it to a GitHub release.
-2. Put its SHA-256 (`sha256sum SSX3NX.nro`) in `nro_sha256` in `release/manifest.json`, and bump `version`.
+1. In SSX3NX, build `SSX3NX.nro` from the commit being released and attach it to a GitHub release. Pre-releases are
+   ignored.
+2. Nothing else is needed. SSX3NX's `notify-installer.yml` sends a `repository_dispatch` here (type
+   `ssx3nx-release`, payload `{ "tag", "nro_sha256" }`). This repository's deployment then downloads that release's
+   `SSX3NX.nro` and checks that its SHA-256 matches both GitHub's record of the asset and the payload. It commits the
+   hash and version to `release/manifest.json` and publishes. The deployment refuses an NRO whose hash doesn't match.
 3. If they changed, copy `switch/SSX 3 env.txt` from SSX3NX to `release/`. `release/README.txt` and
    `release/LICENSES.txt` are this repository's versions of the package's README and licences; edit them here.
-4. Push. The deployment refuses an NRO whose hash is not the one in the manifest.
+
+Without the dispatch, use Actions > Deploy to GitHub Pages > Run workflow, give the tag and tick *Take this release
+into the manifest*. Or edit `nro_sha256` and `version` in `release/manifest.json` by hand and push.
 
 ## Testing locally
 
