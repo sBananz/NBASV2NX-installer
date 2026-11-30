@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "builds": [
     {
       "edition": "PAL (European) release",
@@ -7,7 +7,7 @@
       "xbe_sha1": "f0a8b292f1e2b87c633eeb65288184d0377ba82f",
       "xbe_size": 2957312,
       "nro": "NBASV2NX.nro",
-      "nro_sha256": "b199544319ee90e27c32e9676323d1a795c129cbc07ba5a6baf03ed776273669",
+      "nro_sha256": "0ab1edfe54eca52dfc3e341a8d9d7bb12cdfecbcce0f30f5138ac8622215cd54",
       "settings": "NBA Street Vol. 2 env.txt"
     }
   ]
